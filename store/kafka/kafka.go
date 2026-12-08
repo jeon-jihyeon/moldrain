@@ -71,6 +71,8 @@ func New(ctx context.Context, c *kgo.Client, topic string) (*Store, error) {
 	}
 	compact := "compact"
 	resp, err := adm.CreateTopic(ctx, 1, -1, map[string]*string{"cleanup.policy": &compact}, topic)
+	// The describe above cached the missing topic, and later admin calls would read that for MetadataMinAge
+	c.PurgeTopicsFromClient(topic)
 	if err == nil {
 		err = resp.Err
 	}
