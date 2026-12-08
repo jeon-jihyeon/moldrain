@@ -1,5 +1,5 @@
-github.com/jeon-jihyeon/moldrain v0.1.0 h1:GyNgT9bnTsz7uxsSUM2fyv2q3ezLiNjM+KxTHHAQVxM=
-github.com/jeon-jihyeon/moldrain v0.1.0/go.mod h1:0jqKZJCwcyCFtU0VhmsSlvGljt6DuakGca44VLydTQg=
+github.com/jeon-jihyeon/moldrain v0.1.1 h1:PGUpoVDPhyG8D4aOT3/RES7WePSBBs+Zv2ToR7RC22k=
+github.com/jeon-jihyeon/moldrain v0.1.1/go.mod h1:0jqKZJCwcyCFtU0VhmsSlvGljt6DuakGca44VLydTQg=
 github.com/klauspost/compress v1.20.3 h1:zWNoFqq/lSuYQRim3dUXlXeA0IqwuZGicdG5ZTfY5j4=
 github.com/klauspost/compress v1.20.3/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
 github.com/pierrec/lz4/v4 v4.1.33 h1:GjG1TJ1V4IzKP8L96muuuDNpTwd7D+l2ccXrjAbe014=
