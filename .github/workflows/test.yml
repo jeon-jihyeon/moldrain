@@ -27,9 +27,10 @@ jobs:
         with:
           persist-credentials: false
       # go-version-file is read from the repository root and ignores the working directory
+      # The workspace needs the newest Go any module declares
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: ${{ matrix.module }}/go.mod
+          go-version-file: go.work
       - name: gofmt
         if: runner.os == 'Linux'
         run: test -z "$(gofmt -l .)"
@@ -43,9 +44,14 @@ jobs:
           working-directory: ${{ matrix.module }}
       - name: go test
         run: go test -race -coverprofile=cover.out ./...
-      # Published adapters must also work without checkout replacements
+      # Published modules must also work on their declared Go without checkout replacements
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: matrix.module != 'bench'
+        with:
+          go-version-file: ${{ matrix.module }}/go.mod
+          cache: false
       - name: test without the workspace
-        if: matrix.module != '.' && matrix.module != 'bench'
+        if: matrix.module != 'bench'
         env:
           GOWORK: "off"
         run: go test -race ./...
@@ -80,7 +86,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: store/redis/go.mod
+          go-version-file: go.work
       - name: redis store
         working-directory: store/redis
         run: go test -race -tags integration ./...
