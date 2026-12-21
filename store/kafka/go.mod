@@ -3,7 +3,7 @@ module github.com/jeon-jihyeon/moldrain/store/kafka
 go 1.26.0
 
 require (
-	github.com/jeon-jihyeon/moldrain v0.1.1
+	github.com/jeon-jihyeon/moldrain v0.1.2
 	github.com/stretchr/testify v1.12.1
 	github.com/twmb/franz-go v1.22.2
 	github.com/twmb/franz-go/pkg/kadm v1.19.0
