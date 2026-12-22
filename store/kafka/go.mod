@@ -6,7 +6,7 @@ require (
 	github.com/jeon-jihyeon/moldrain v0.1.2
 	github.com/stretchr/testify v1.12.1
 	github.com/twmb/franz-go v1.22.4
-	github.com/twmb/franz-go/pkg/kadm v1.19.0
+	github.com/twmb/franz-go/pkg/kadm v1.20.1
 	github.com/twmb/franz-go/pkg/kfake v0.0.0-20260307062556-7cc5185ca572
 )
 
